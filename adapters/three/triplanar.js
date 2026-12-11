@@ -31,6 +31,12 @@ const NORMALES = /* glsl */ `
   vec3 na = texture2D(normalMap, ua).xyz * 2.0 - 1.0;
   vec3 nb = texture2D(normalMap, ub).xyz * 2.0 - 1.0;
   vec3 nc = texture2D(normalMap, uc).xyz * 2.0 - 1.0;
+  #ifdef USE_PACKED_NORMALMAP
+  // mapa de normales de dos canales (RG; el define aparece en three 0.187): la z se reconstruye como en normal_fragment_maps
+  na.z = sqrt(saturate(1.0 - dot(na.xy, na.xy)));
+  nb.z = sqrt(saturate(1.0 - dot(nb.xy, nb.xy)));
+  nc.z = sqrt(saturate(1.0 - dot(nc.xy, nc.xy)));
+  #endif
   na.xy *= normalScale; nb.xy *= normalScale; nc.xy *= normalScale;
   mat3 ta = getTangentFrame(-vViewPosition, normal, ua);
   mat3 tb = getTangentFrame(-vViewPosition, normal, ub);
