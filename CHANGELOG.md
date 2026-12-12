@@ -1,5 +1,12 @@
 # Cambios
 
+## 0.2.1
+
+- Compatible con three 0.187: ejemplo y README con three 0.187.0. El parche triplanar reconstruye
+  la z de los mapas de normales de dos canales (`USE_PACKED_NORMALMAP`, nuevo en
+  `normal_fragment_maps` de three), que el reemplazo del chunk se salteaba. Con three anterior no
+  cambia nada.
+
 ## 0.2.0
 
 - Mapeo triplanar (`mapping: { type: 'triplanar', scale, sharpness }`): cada mapa se proyecta
